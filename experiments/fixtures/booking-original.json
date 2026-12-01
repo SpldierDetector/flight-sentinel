@@ -1,0 +1,53 @@
+
+{
+    "success": true,
+    "data": {
+        "all_legs": [
+            {
+                "leg_status": "confirmed",
+                "segments": [
+                    {
+                        "segment_number": 1,
+                        "airline_code": "SU",
+                        "airline_name": "Aeroflot",
+                        "flight_number": "1711",
+                        "operating_airline_code": "SU",
+                        "operating_flight_number": "1711",
+                        "aircraft_type": "B77W",
+                        "departure_time": "2026-12-06T10:00:00+10:00",
+                        "arrival_time": "2026-12-06T11:00:00+03:00",
+                        "origin": {
+                            "code": "KHV"
+                        },
+                        "destination": {
+                            "code": "SVO"
+                        },
+                        "is_changed": false,
+                        "segment_status": "confirmed",
+                        "status_code": "HK"
+                    },
+                    {
+                        "segment_number": 2,
+                        "airline_code": "SU",
+                        "airline_name": "Aeroflot",
+                        "flight_number": "2130",
+                        "operating_airline_code": "SU",
+                        "operating_flight_number": "2130",
+                        "aircraft_type": "A321",
+                        "departure_time": "2026-12-06T14:00:00+03:00",
+                        "arrival_time": "2026-12-06T19:00:00+03:00",
+                        "origin": {
+                            "code": "SVO"
+                        },
+                        "destination": {
+                            "code": "IST"
+                        },
+                        "is_changed": false,
+                        "segment_status": "confirmed",
+                        "status_code": "HK"
+                    }
+                ]
+            }
+        ]
+    }
+}
