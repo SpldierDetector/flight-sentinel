@@ -1,0 +1,29 @@
+{
+  "name": "flight-sentinel",
+  "version": "0.1.0",
+  "description": "Flight monitoring and booking change detection application.",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "node --test experiments/tests/booking-monitoring.test.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SpldierDetector/flight-sentinel.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/SpldierDetector/flight-sentinel/issues"
+  },
+  "homepage": "https://github.com/SpldierDetector/flight-sentinel#readme",
+  "private": true,
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^7.0.2"
+  }
+}
