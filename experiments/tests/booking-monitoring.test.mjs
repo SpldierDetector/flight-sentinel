@@ -137,3 +137,32 @@ test('No changes produce an empty notification', () => {
 
     assert.equal(formatBookingChanges(changes, original), '');
 });
+
+test('Generate added segment notification', () => {
+    const current = structuredClone(original);
+
+    const addedSegment = {
+        ...current.segments[1],
+        segmentNumber: 3
+    };
+
+    current.segments.push(addedSegment);
+    current.segmentCount = current.segments.length;
+
+    const changes = compareBookings(original, current);
+    const notification = formatBookingChanges(changes, current);
+
+    assert.match(notification, /Segment added: SU 2130/);
+});
+
+test('Generate removed segment notification', () => {
+    const current = structuredClone(original);
+
+    current.segments.pop();
+    current.segmentCount = current.segments.length;
+
+    const changes = compareBookings(original, current);
+    const notification = formatBookingChanges(changes, current);
+
+    assert.match(notification, /Segment removed: SU 2130/);
+});
