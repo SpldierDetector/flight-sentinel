@@ -6,7 +6,7 @@
     "doc": "docs"
   },
   "scripts": {
-    "test": "node --test experiments/tests/booking-monitoring.test.mjs experiments/tests/booking-parser.test.mjs experiments/tests/booking-storage.test.mjs",
+    "test": "node --test experiments/tests/booking-monitoring.test.mjs experiments/tests/booking-parser.test.mjs experiments/tests/booking-storage.test.mjs experiments/tests/booking-monitor.test.mjs",
     "typecheck": "tsc --noEmit"
   },
   "repository": {
