@@ -20,6 +20,16 @@ export interface BookingCheckResult {
   notification: string;
 }
 
+export interface BookingCheckFailure {
+    bookingId: string;
+    error: string;
+}
+
+export interface BatchCheckResult {
+    successful: BookingCheckResult[];
+    failed: BookingCheckFailure[];
+}
+
 export class BookingMonitor {
   private readonly repository: BookingRepository;
   private readonly loadSnapshot: BookingSnapshotLoader;
@@ -65,5 +75,29 @@ export class BookingMonitor {
       changes,
       notification
     };
+  }
+
+  async checkAllBookings(): Promise<BatchCheckResult> {
+    const bookings = await this.repository.findAll();
+
+    const successful: BookingCheckResult[] = [];
+    const failed: BookingCheckFailure[] = [];
+
+    for (const booking of bookings) {
+        try {
+            const result = await this.checkBooking(booking.id);
+
+            successful.push(result);
+        } catch (error) {
+            failed.push({
+                bookingId: booking.id,
+                error: error instanceof Error
+                    ? error.message
+                    : String(error)
+            });
+        }
+    }
+
+    return { successful, failed };
   }
 }

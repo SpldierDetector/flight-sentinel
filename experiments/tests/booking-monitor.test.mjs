@@ -163,3 +163,75 @@ test('Reject unknown booking without calling provider', async (t) => {
 
     assert.equal(providerCalled, false);
 });
+
+test('Check all tracked bookings', async (t) => {
+    const { repository, booking } = await setup(t);
+
+    await repository.save({
+        ...booking,
+        id: 'booking-2'
+    });
+
+    const monitor = new BookingMonitor(
+        repository,
+        async () => booking.snapshot
+    );
+
+    const result = await monitor.checkAllBookings();
+
+    assert.equal(result.successful.length, 2);
+    assert.deepEqual(result.failed, []);
+});
+
+test('Continue batch monitoring after provider failure', async (t) => {
+    const { repository, booking } = await setup(t);
+
+    await repository.save({
+        ...booking,
+        id: 'booking-2'
+    });
+
+    const monitor = new BookingMonitor(
+        repository,
+        async (current) => {
+            if (current.id === 'booking-1') {
+                throw new Error('Provider unavailable');
+            }
+
+            return current.snapshot;
+        }
+    );
+
+    const result = await monitor.checkAllBookings();
+
+    assert.equal(result.successful.length, 1);
+    assert.equal(result.successful[0].bookingId, 'booking-2');
+
+    assert.deepEqual(result.failed, [{
+        bookingId: 'booking-1',
+        error: 'Provider unavailable'
+    }]);
+
+    assert.deepEqual(
+        await repository.findById(booking.id),
+        booking
+    );
+});
+
+test('Check empty booking repository', async (t) => {
+    const { repository, booking } = await setup(t);
+
+    await repository.remove(booking.id);
+
+    const monitor = new BookingMonitor(
+        repository,
+        async () => {
+            assert.fail('Provider should not be called');
+        }
+    );
+
+    assert.deepEqual(await monitor.checkAllBookings(), {
+        successful: [],
+        failed: []
+    });
+});
