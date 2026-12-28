@@ -28,7 +28,7 @@ export async function runMonitoringLoop (
     intervalMs < 1 ||
     intervalMs > 2147483647
   ) {
-    throw new Error('Invalid monitoring inteval');
+    throw new Error('Invalid monitoring interval');
   }
 
   while (!signal.aborted) {
