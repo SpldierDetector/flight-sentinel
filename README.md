@@ -21,6 +21,10 @@ The project is moving towards a privacy-focused mobile application with local-fi
 - Timezone-aware schedule comparison.
 - Human-readable booking change notifications.
 - Automated testing and continuous integration.
+- Local JSON-based booking storage.
+- Single and batch booking monitoring.
+- Periodic monitoring with cancellation support.
+- End-to-end console demonstration using synthetic data.
 
 The current implementation uses synthetic booking data. Live airline monitoring and mobile notifications are not yet available.
 
@@ -38,7 +42,10 @@ The current implementation uses synthetic booking data. Live airline monitoring 
 src/
   domain/           # Booking models and business logic
   providers/        # Airline-specific data processing
-experiments/        # API experiments and test fixtures
+  storage/          # Booking storage interfaces and implementations
+  services/         # Booking monitoring and scheduling
+experiments/        # API experiments and demonstrations
+  fixtures/         # Synthetic booking data
   tests/            # Automated tests
 docs/               # Project documentation
 ```
@@ -74,6 +81,23 @@ Run the experimental booking parser:
 node experiments/aeroflot-booking.mjs
 ```
 
+## Monitoring demonstration
+
+Run the end-to-end monitoring demo:
+
+```bash
+npm run demo
+```
+
+The demonstration runs three monitoring cycles:
+
+1. Check the original booking snapshot.
+2. Detect changes in the updated booking snapshot.
+3. Verify that previously detected changes are not reported again.
+
+The demonstration uses synthetic booking data and temporary
+local JSON storage. No live airline API requests are performed.
+
 ## Roadmap
 
 - [x] Initial booking parser
@@ -82,11 +106,15 @@ node experiments/aeroflot-booking.mjs
 - [x] TypeScript migration
 - [x] Input validation and automated tests
 - [x] Continuous integration
-- [ ] Local booking storage
-- [ ] Monitoring service
+- [x] Local booking storage prototype
+- [x] Single and batch monitoring service
+- [x] Periodic monitoring loop
+- [x] End-to-end console demonstration
 - [ ] Reliable live aviation data integration
 - [ ] Mobile application
+- [ ] Secure mobile data storage
 - [ ] Background monitoring and notifications
+- [ ] Initial public release
 
 ## Security and privacy
 
