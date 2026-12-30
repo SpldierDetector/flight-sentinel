@@ -25,8 +25,12 @@ The project is moving towards a privacy-focused mobile application with local-fi
 - Single and batch booking monitoring.
 - Periodic monitoring with cancellation support.
 - End-to-end console demonstration using synthetic data.
+- Unified public flight data models.
+- Khabarovsk airport flight board parser.
+- Flight data normalization and provider interface.
+- Experimental HTTP data loader.
 
-The current implementation uses synthetic booking data. Live airline monitoring and mobile notifications are not yet available.
+The current implementation uses synthetic booking and airport flight data. Live data retrieval requires further validation. Mobile notifications are not yet available.
 
 ## Technology stack
 
